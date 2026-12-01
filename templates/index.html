@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Redundancy Removal System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Data Redundancy Removal System</h1>
+            <p>Detect duplicates. Validate data. Store unique records.</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Unique Records</h3>
+                <h2 id="totalRecords">{{ total_records }}</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add New Record</h2>
+
+            <form id="recordForm">
+                <input type="text" id="name" placeholder="Enter Name" required>
+
+                <input type="email" id="email" placeholder="Enter Email" required>
+
+                <input type="tel" id="phone" placeholder="Enter 10-digit Phone Number"
+                       maxlength="10" required>
+
+                <button type="submit">Validate & Save Record</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="records-section">
+            <h2>Stored Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTable"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        const form = document.getElementById("recordForm");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const record = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value
+            };
+
+            const response = await fetch("/add_record", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(record)
+            });
+
+            const result = await response.json();
+
+            const message = document.getElementById("message");
+            message.textContent = result.message;
+            message.className = result.status;
+
+            if (response.ok) {
+                form.reset();
+            }
+
+            loadRecords();
+        });
+
+        async function loadRecords() {
+            const response = await fetch("/records");
+            const records = await response.json();
+
+            document.getElementById("totalRecords").textContent = records.length;
+
+            const table = document.getElementById("recordsTable");
+            table.innerHTML = "";
+
+            records.forEach(record => {
+                const row = document.createElement("tr");
+
+                [record.name, record.email, record.phone].forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                table.appendChild(row);
+            });
+        }
+
+        loadRecords();
+    </script>
+
+</body>
+</html>

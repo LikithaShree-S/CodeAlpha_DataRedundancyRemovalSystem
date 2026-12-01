@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050505;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    background: linear-gradient(135deg, #07152e, #123d78);
+    color: white;
+    padding: 40px 25px;
+    border: 1px solid #1d4f91;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #087cff25;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #b9d8ff;
+}
+
+/* Dashboard */
+.dashboard {
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: #15171d;
+    padding: 28px;
+    border: 1px solid #292e39;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #cbd5e1;
+}
+
+.stat-card h2 {
+    color: #38a5ff;
+    font-size: 40px;
+    margin-top: 12px;
+}
+
+/* Form and Records */
+.form-section,
+.records-section {
+    background: #15171d;
+    color: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #292e39;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #00000050;
+}
+
+h2 {
+    margin-bottom: 22px;
+    color: #ffffff;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    background: #242832;
+    color: white;
+    border: 1px solid #3b4352;
+    border-radius: 7px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+input:focus {
+    border-color: #168bfa;
+    box-shadow: 0 0 8px #168bfa55;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #087cff, #2455e8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #2455e8, #087cff);
+    box-shadow: 0 0 15px #168bfa66;
+    transform: translateY(-2px);
+}
+
+/* Messages */
+#message {
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.success {
+    color: #22c55e;
+}
+
+.error {
+    color: #ef4444;
+}
+
+.duplicate {
+    color: #f59e0b;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #303744;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #202b3d;
+    color: #60a5fa;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+tr:hover {
+    background: #202631;
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .form-section,
+    .records-section {
+        padding: 18px;
+    }
+}
